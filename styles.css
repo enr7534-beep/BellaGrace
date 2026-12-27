@@ -19,22 +19,22 @@ body {
     border-inline: 4px double;
 }
 
-
 img {
     display: block;
     height: auto;
     max-width: 100%;
 }
 
-.isabella {
+.isabella { /* phones */
     display: block;
-    width: 35%;
+    width: 100%;
     margin-inline: auto;
 }
 
-.video {
-    display: inline;
-    width: 35%;
+@media (min-width: 40em) {  /* computers */
+    .isabella {
+        width: 35%;           
+    }
 }
 
 h1, h3, h4 {
@@ -195,52 +195,8 @@ header h1 {
     padding-inline: 3rem;
 }
 
-#color-mode-button {
-    position: absolute;
-    top: 1rem; 
-    right: 1rem; 
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    font-family: BellaGrace;
-    font-variant: small-caps;
-    font-size: 1rem;
-    color: black;
-    background-color: #A7B5CC;
-    border: 4px double;
-    border-radius: 2px;
-    padding: 0.3em 0.7em;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
-    cursor: pointer;
-    padding: 2px;
-}
 
-#color-mode-button:hover, 
-#color-mode-button:focus-visible {
-    background-color: #3E4F82;
-    color: white;
-}
-
-.lightMode {
-    background-color: white;
-    color: black;
-}
-
-.darkMode {
-    background-color: #2A3863;
-    color: white;
-}
-
-html:has(body.darkMode) {
-    background-color: #0F1220;
-}
-
-.darkMode main a, 
-.darkMode footer a {
-    color: #A7B5CC
-}
-
-
+/* posters gallery */
 
 a:hover>img,
 a.piece:hover img {
@@ -249,7 +205,7 @@ a.piece:hover img {
 
 .gallery {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);    /* lets the column shrink */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: end;
 }
@@ -264,12 +220,12 @@ a.piece:hover img {
 
 .gallery .piece a {
     display: block;
-    width: 100%;          /* the link fits its column */
+    width: 100%;
 }
 
 
 .gallery > img.images {
-    width: 100%;          /* the image fits its link */
+    width: 100%;
     max-width: 100%;
     height: auto;
 }
@@ -280,6 +236,7 @@ a.piece:hover img {
     }
 }
 
+/* responsive navigation */
 @media (max-width: 40em) {
     nav {
         grid-template-columns: minmax(0, 1fr);
@@ -289,10 +246,8 @@ a.piece:hover img {
 }
 
 #container {
-    grid-template-columns: minmax(0, 1fr);   /* was 1fr */
+    grid-template-columns: minmax(0, 1fr);
 }
-
-
 
 /* Image slideshow: */
 
