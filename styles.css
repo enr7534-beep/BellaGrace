@@ -37,7 +37,7 @@ img {
     width: 35%;
 }
 
-h3, h4 {
+h1, h3, h4 {
     margin: 0 0 32px 0;
 }
 
@@ -185,16 +185,20 @@ nav a.portfolio.active {
     }
 }
 
-
 header {
     position: relative;
-    padding-top: 2.5rem;
+    padding-top: 0;
+}
+
+header h1 {
+    margin-top: 1rem;
+    padding-inline: 3rem;
 }
 
 #color-mode-button {
     position: absolute;
-    top: 0; 
-    right: 0; 
+    top: 1rem; 
+    right: 1rem; 
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
@@ -204,10 +208,11 @@ header {
     color: black;
     background-color: #A7B5CC;
     border: 4px double;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 0.3em 0.7em;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
     cursor: pointer;
+    padding: 2px;
 }
 
 #color-mode-button:hover, 
