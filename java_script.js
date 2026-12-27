@@ -2,7 +2,7 @@ const snake = document.querySelector(".snake");
 
 if (snake) {
     const GIF_DURATION = 3920;
-    const staticSrc = snake.src.replace("BellaGrace_inline.gif", "BellaGrace_static.png");
+    const staticSrc = snake.src.replace("BellaGrace_inline.gif", "BellaGrace_static_black.png");
     new Image().src = staticSrc;
 
     window.addEventListener("load", () => {
@@ -10,26 +10,6 @@ if (snake) {
             snake.src = staticSrc;
         }, GIF_DURATION);
     });
-}
-
-
-let colorModeButton = document.querySelector("#color-mode-button");
-let colorModeLable = document.querySelector("#color-mode-lable");
-let pageBody = document.querySelector("body");
-
-function toggleColorMode() {
-    pageBody.classList.toggle("darkMode");
-    pageBody.classList.toggle("lightMode");
-
-    if (pageBody.classList.contains("darkMode")) {
-        colorModeLable.textContent = "Light Mode";
-    } else {
-        colorModeLable.textContent = "Dark Mode";
-    }
-}
-
-if (colorModeButton) {
-    colorModeButton.addEventListener("click", toggleColorMode);
 }
 
 // image slideshow //
@@ -69,3 +49,24 @@ makeSlideshow("#madHatter-show", "../../images/pieces/", ["MadHatter1", "MadHatt
 makeSlideshow("#metaluna-show", "../../images/pieces/", ["metaluna1", "metaluna2", "metaluna3"])
 makeSlideshow("#luminary-show", "../../images/pieces/", ["luminary1", "luminary2", "luminary3"])
 makeSlideshow("#longing-show", "../../images/pieces/", ["longing1", "longing2", "longing3", "longing4"])
+
+// favicon //
+
+let favicon = document.querySelector('link[rel="icon"]');
+let darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function setFavicon() {
+    if (!favicon) {
+        console.log("no favicon");
+        return;
+    }
+    let color = "black";
+    if (darkQuery.matches) {
+        console.log("isDarkMode=true");
+        color = "white";
+    }
+favicon.href = favicon.href.replace(/_(white|black)\.png/, "_" + color + ".png");}
+        console.log("href=" + favicon.href);
+
+setFavicon();
+darkQuery.addEventListener("change", setFavicon);
