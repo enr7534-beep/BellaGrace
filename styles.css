@@ -1,0 +1,311 @@
+@font-face {
+    font-family: BellaGrace;
+    src: url('fonts/Tapestry/Tapestry-Regular.ttf')
+}
+
+@font-face {
+    font-family: Logo;
+    src: url('fonts/MorganTwentyNine.ttf');
+}
+
+html {
+    background-color: #A7B5CC;
+}
+
+body {
+    margin: 0 10%;
+    padding: 1rem;
+    background-color: white;
+    border-inline: 4px double;
+}
+
+
+img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+}
+
+.isabella {
+    display: block;
+    width: 35%;
+    margin-inline: auto;
+}
+
+.video {
+    display: inline;
+    width: 35%;
+}
+
+h3, h4 {
+    margin: 0 0 32px 0;
+}
+
+h1 {
+    font-size: 4em;
+    font-family: logo;
+    font-variant: small-caps;
+}
+
+h1,
+h2,
+footer {
+    text-align: center;
+}
+
+h2, 
+h3,
+h4,
+nav {
+    font-family: BellaGrace;
+    font-variant: small-caps
+}    
+
+h2 {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 2em
+}
+
+p {
+    font-size: medium;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.brand_center {
+    text-align: center;
+}
+
+#container {
+    width: 100%;
+    max-width: 60em;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+}
+
+
+a {
+    text-decoration: none;
+    color: #1C3B99;
+}
+
+nav {
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em;
+    font-family: BellaGrace;
+    font-size: 1.1rem;
+    text-align: center;
+    padding-bottom: 0.5em;
+}
+
+.about_designer,
+.about_brand,
+.portfolio {
+    border: 4px double;
+    color: black;
+    background-color: #A7B5CC;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover, 
+nav a:focus-visible {
+    transform: scale(1.05);
+    background-color: #3E4F82;
+    color: white;
+}
+
+nav a.active,
+nav a.about_designer.active,
+nav a.about_brand.active,
+nav a.portfolio.active {
+    background-color: #3E4F82;
+    color: white;
+}
+
+@media (max-width: 30em) {
+    nav {
+        gap: 0.25em;
+        grid-template-columns: minmax(0, 1fr);
+        font-size: 1rem;
+    }
+}
+
+.snake {
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  display: inline;
+  margin: 0px 13px;
+}
+
+
+.piece {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+
+.piece img.images {
+    max-width: 90%;
+    height: auto;
+    align-self: center;
+}
+
+@media (min-width: 40em) {
+    .piece {
+        flex-direction: row;
+        align-items: flex start;
+    }
+
+    .piece img.images {
+        flex: 0 0 490px;
+        max-width: 40%;
+        align-self: flex-start;
+    }
+
+    .piece article {
+        flex: 1;
+        margin: 0 32px;
+    }
+}
+
+
+header {
+    position: relative;
+    padding-top: 2.5rem;
+}
+
+#color-mode-button {
+    position: absolute;
+    top: 0; 
+    right: 0; 
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: BellaGrace;
+    font-variant: small-caps;
+    font-size: 1rem;
+    color: black;
+    background-color: #A7B5CC;
+    border: 4px double;
+    border-radius: 8px;
+    padding: 0.3em 0.7em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
+}
+
+#color-mode-button:hover, 
+#color-mode-button:focus-visible {
+    background-color: #3E4F82;
+    color: white;
+}
+
+.lightMode {
+    background-color: white;
+    color: black;
+}
+
+.darkMode {
+    background-color: #2A3863;
+    color: white;
+}
+
+html:has(body.darkMode) {
+    background-color: #0F1220;
+}
+
+.darkMode main a, 
+.darkMode footer a {
+    color: #A7B5CC
+}
+
+
+
+a:hover>img,
+a.piece:hover img {
+    opacity: 0.7;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);    /* lets the column shrink */
+    gap: 2rem;
+    align-items: end;
+}
+
+.gallery .piece {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.gallery .piece a {
+    display: block;
+    width: 100%;          /* the link fits its column */
+}
+
+
+.gallery > img.images {
+    width: 100%;          /* the image fits its link */
+    max-width: 100%;
+    height: auto;
+}
+
+@media (min-width: 40em) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 40em) {
+    nav {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5em;
+        font-size: 1rem;
+    }
+}
+
+#container {
+    grid-template-columns: minmax(0, 1fr);   /* was 1fr */
+}
+
+
+
+/* Image slideshow: */
+
+.slideshow { position: relative; align-self: center; max-width: 490px; }
+.piece .slideshow img.images { width: 100%; max-width: 100%; }
+
+.arrow {
+    position: absolute;
+    top: 45%;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+.prev { left: 0; }
+.next { right: 0; }
+.counter { text-align: center; }
+
+/*@media (min-width: 40em) {
+    .slideshow { flex: 0 0 50%; align-self: flex-start; }
+}*/
