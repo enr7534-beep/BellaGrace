@@ -25,8 +25,9 @@ img {
     max-width: 100%;
 }
 
-.isabella { /* phones */
+.isabella {    /* phones */
     display: block;
+    box-sizing: border-box;
     width: 100%;
     margin-inline: auto;
     padding: 1em;
